@@ -1,0 +1,6 @@
+id;nome;telefone
+1;João da Silva;(37) 99988-9988
+2;Maria de Oliveira;(37) 99812-3456
+3;Carlos Souza;(31) 98765-4321
+4;Ana Maria Pereira;(37) 99901-2233
+5;Pedro Santos;(35) 99777-6655
