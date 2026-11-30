@@ -135,4 +135,41 @@ public class Utilitarios {
 
         return especie; //Devolve ja como um ENUM Especie, pronto para enviar ao controller
     }
+
+    /*
+    Le o tipo do servico ate o usuario digitar 1 (interno) ou 2 (externo)
+    Evita que uma opcao inexistente (ex.: 3) caia no else da tela e vire servico externo sem o usuario escolher
+    Reaproveita o lerInteiro, que ja trata o caso de o usuario digitar letras
+    Usa && no while: so repete quando o tipo e diferente de 1 E diferente de 2 (com || o laco nunca terminaria)
+    */
+    public static int lerTipoServico(Scanner teclado, String mensagem) {
+        int tipo; //Declarado fora do do-while para poder ser usado no while e no return (escopo)
+        do {
+            tipo = Utilitarios.lerInteiro(teclado, mensagem); //So devolve numero inteiro valido
+            if (tipo != 1 && tipo != 2) { //Numero inteiro, mas que nao corresponde a nenhum tipo
+                System.out.println("Tipo inválido! Digite 1 ou 2.");
+            }
+        } while (tipo != 1 && tipo != 2); //Repete enquanto o tipo nao for 1 nem 2
+
+        return tipo; //Devolve sempre 1 ou 2
+    }
+
+    /*
+    Le o CRMV do responsavel por um servico interno ate o usuario digitar algo que nao esteja em branco
+    O CRMV e obrigatorio: se chegasse vazio, o controller entenderia que o servico e externo
+    Recebe o Scanner da tela que chamou e a mensagem, para ser reaproveitado
+    */
+    public static String lerResponsavel(Scanner teclado, String mensagem) {
+        String responsavel = null; //Comeca null: significa "ainda nao foi lido um CRMV valido"
+        do {
+            System.out.println(mensagem);
+            responsavel = teclado.nextLine().trim(); //trim remove espacos antes e depois
+            if (responsavel.isBlank()) { //Texto vazio ou so com espacos nao e aceito
+                System.out.println("Digite um CRMV válido");
+                responsavel = null;
+            }
+        } while (responsavel == null); //Repete enquanto nenhuma responsável valido foi digitado
+
+        return responsavel; //Devolve o responsável
+    }
 }

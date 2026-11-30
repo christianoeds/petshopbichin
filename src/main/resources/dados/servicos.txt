@@ -1,7 +1,8 @@
-id;descricao;valor
-1;Banho;50.00
-2;Tosa;70.00
-3;Banho e Tosa;110.00
-4;Corte de Unhas;25.00
-5;Consulta Veterinária;150.00
-6;Vacinação;90.00
+id;descricao;valor;tipo;crmvOuValorTerceirizado
+1;Banho;50.00;interno;1234
+2;Tosa;70.00;interno;4567
+3;Banho e Tosa;110.00;interno;7654
+4;Corte de Unhas;25.00;interno;4321
+5;Consulta Veterinária;150.00;interno;1234
+6;Vacinação;90.00;interno;4567
+7;Acupuntura;40.00;externo;80.00

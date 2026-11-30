@@ -2,7 +2,7 @@ package br.edu.ifmg.poo04.model;
 
 import java.util.Objects;
 
-public class Servico {
+public abstract class Servico {
     private int id;
     private String descricao;
     private double valor;
@@ -17,6 +17,9 @@ public class Servico {
         this.descricao = descricao;
         this.valor = valor;
     }
+
+    //Metodo abstrato que as classes que herdarem serão obrigadas a implementar
+    public abstract double valorFinalDoServico();
 
     //Retorna o id do serviço
     public int getId() {

@@ -122,7 +122,17 @@ public class UiCmdServico {
             System.out.println("Digite a descrição do serviço: ");
             String descricao = teclado.nextLine();
             double valor = Utilitarios.lerDouble(teclado, "Digite o valor do serviço"); //So devolve numero valido, aceita virgula ou ponto
-            controller.adicionar(id, descricao, valor); //O controller cria o objeto Servico e envia ao repository
+            int tipo = Utilitarios.lerTipoServico(teclado, "Qual o tipo do serviço: 1) Interno ou 2) Externo"); //So devolve 1 ou 2
+
+            //Cada tipo pede somente o dado que faz sentido para ele
+            if (tipo == 1) { //Interno: pede o CRMV, que e obrigatorio. O valor terceirizado vai como 0, pois nao existe
+                String responsavel = Utilitarios.lerResponsavel(teclado, "Digite o CRMV do responsável pelo serviço: ");
+                controller.adicionar(id, descricao, valor, responsavel, 0); //O controller cria o ServicoInterno e envia ao repository
+            } else { //Externo (so chega aqui com tipo 2, garantido pelo lerTipoServico): pede o valor do terceirizado
+                double valorTerceirizado = Utilitarios.lerDouble(teclado, "Digite o valor do serviço terceirizado"); //So devolve numero valido, aceita virgula ou ponto
+                controller.adicionar(id, descricao, valor, null, valorTerceirizado); //responsavel null indica ao controller que e um ServicoExterno
+            }
+
             System.out.println("Serviço adicionado com sucesso! \n");
         } else { //Id ja usado: nao cadastra para nao duplicar
             System.out.println("Já existe um serviço com esse id. Nada foi feito.");
@@ -155,10 +165,12 @@ public class UiCmdServico {
     Metodo auxiliar que monta uma linha resumida do servico para exibir na tela, usado no listar, no buscar e no alterar
     Usado no lugar do toString, que mostraria o valor como 50.0 em vez de R$ 50,00
     A formatacao fica na visao, pois decidir como os dados aparecem na tela e responsabilidade desta camada
+    Mostra o valorFinalDoServico() e nao o getValor(): por polimorfismo, cada objeto executa a sua propria versao
+    do metodo (o interno devolve so o valor-base, o externo soma o terceirizado), sem precisar de if para testar o tipo
     */
     private String formatar(Servico servico) {
         return "#" + servico.getId() +
                 " | " + servico.getDescricao() +
-                " | Valor: R$ " + String.format("%.2f", servico.getValor()); //%.2f mostra sempre duas casas decimais
+                " | Valor: R$ " + String.format("%.2f", servico.valorFinalDoServico()); //%.2f mostra sempre duas casas decimais
     }
 }
