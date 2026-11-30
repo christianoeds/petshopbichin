@@ -2,6 +2,7 @@ package br.edu.ifmg.poo04.visao.cmd;
 
 import br.edu.ifmg.poo04.controller.ClienteController;
 import br.edu.ifmg.poo04.controller.ServicoPrestadoController;
+import br.edu.ifmg.poo04.exception.RegraNegocioException;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.model.Servico;
@@ -119,13 +120,23 @@ public class UiCmdServicoPrestado {
         } while (servico == null); //Repete enquanto o servico nao for encontrado
 
         //Regra do enunciado: mostrar o servico escolhido e o valor antes de digitar o valor cobrado
-        System.out.println("Serviço: " + servico.getDescricao() + " - valor de tabela: R$ " + String.format("%.2f", servico.getValor()));
+        System.out.println("Serviço: " + servico.getDescricao() + " - valor de tabela: R$ " + String.format("%.2f", servico.valorFinalDoServico()));
         double valorCobrado = Utilitarios.lerDouble(teclado, "Digite o valor efetivamente cobrado"); //So devolve numero valido
         LocalDate data = Utilitarios.lerData(teclado, "Digite a data do serviço"); //So devolve data valida no formato dd/MM/yyyy
 
-        //Envia os ids ao controller, que transforma em objetos Pet e Servico e cria o ServicoPrestado
-        controller.adicionar(id, pet.getId(), servico.getId(), valorCobrado, data);
-        System.out.println("Serviço prestado adicionado com sucesso! \n");
+        /*
+        Envia os ids ao controller, que transforma em objetos Pet e Servico e cria o ServicoPrestado
+        Somos obrigados a tratar as exceções aqui ou passar pra frente. Estamos tratando com o try/catch
+        - Se nenhuma regra for violada, a linha do controller termina normalmente e a mensagem de sucesso e exibida
+        - Se alguma regra for violada, o Java pula direto para o catch (a mensagem de sucesso nao e executada)
+        */
+        try {
+            controller.adicionar(id, pet.getId(), servico.getId(), valorCobrado, data);
+            System.out.println("Serviço prestado adicionado com sucesso! \n");
+        } catch (RegraNegocioException e) {
+            //getMessage() devolve o texto informado no throw do service, dizendo ao usuario qual regra foi violada
+            System.out.println("Serviço prestado não foi adicionado: " + e.getMessage() + "\n");
+        }
     }
 
     //Mostra todos os servicos prestados cadastrados

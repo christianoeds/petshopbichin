@@ -2,6 +2,7 @@ package br.edu.ifmg.poo04;
 
 import br.edu.ifmg.poo04.controller.*;
 import br.edu.ifmg.poo04.repository.*;
+import br.edu.ifmg.poo04.service.ServicoPrestadoService;
 import br.edu.ifmg.poo04.visao.cmd.*;
 
 import java.io.FileNotFoundException;
@@ -15,12 +16,16 @@ public class Main {
         * Nome: Christiano Eduardo Dutra e Silva
         * Matrícula: 0127565
         * Obs.: Criei uma classe auxiliar, chamada Utilitarios que não estava na descrição do trabalho.
-        * Essa classe possui os métodos lerTelefone, lerData, formatarData, lerInteiro, lerDouble e lerEspecie.
-        * Esse último proveniente da segunda etapa do projeto.
+        * Essa classe possui os métodos lerTelefone, lerData, formatarData, lerInteiro, lerDouble,
+        * lerEspecie, lerTipoServico e lerResponsavel.Esses três últimos provenientes da segunda etapa do projeto.
         * No geral fiz isso para evitar ter que ficar copiando e colando códigos semelhantes dentro das
         * classes da camada de visão.
         * O lerInteiro em particular foi implementado para resolver o problema de quando um usuário
         * digitava um caractere que não fosse um inteiro no menu, o que fazia com que o código quebrasse.
+        * Obs. 2: No diagrama, o adicionar do ServicoPrestadoController retorna boolean. Optei por lançar uma
+        * exceção customizada (RegraNegocioException, no pacote exception) quando uma regra de negócio é violada,
+        * conforme aprendemos em sala de aula, pois assim a tela consegue informar ao usuário QUAL regra falhou
+        * (data no passado ou valor negativo), o que não é possível apenas com true/false.
         */
 
 
@@ -28,7 +33,7 @@ public class Main {
          * ========================================
          * 1) CRIACAO DOS REPOSITORIES
          * Camada de persistencia: guarda os dados.
-         * Esses objetos serao injetados nos controllers.
+         * Esses objetos serao injetados nos controllers ou services.
          * ========================================
          */
         ClienteRepository clienteRepository                 = new ClienteRepository();
@@ -36,9 +41,19 @@ public class Main {
         PetRepository petRepository                         = new PetRepository();
         ServicoPrestadoRepository servicoPrestadoRepository = new ServicoPrestadoRepository();
 
+
         /*
          * ========================================
-         * 2) CARREGAMENTO DOS DADOS INICIAIS
+         * 2) CRIACAO DOS SERVICES
+         * Camada que irá aplicar as regras de negócio.
+         * ========================================
+         */
+
+        ServicoPrestadoService servicoPrestadoService = new ServicoPrestadoService(servicoPrestadoRepository);
+
+        /*
+         * ========================================
+         * 3) CARREGAMENTO DOS DADOS INICIAIS
          * A ordem importa: quem depende de outro precisa ser carregado depois.
          * - clientes e servicos nao dependem de ninguem
          * - pets dependem dos clientes (dono)
@@ -59,18 +74,18 @@ public class Main {
 
         /*
          * ========================================
-         * 3) CRIACAO DOS CONTROLLERS
+         * 4) CRIACAO DOS CONTROLLERS
          * ========================================
          */
         ClienteController clienteController                 = new ClienteController(clienteRepository);
         ServicoController servicoController                 = new ServicoController(servicoRepository);
         PetController petController                         = new PetController(petRepository, clienteRepository);
-        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(servicoPrestadoRepository, petRepository, servicoRepository);
+        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(servicoPrestadoService, petRepository, servicoRepository);
 
 
         /*
          * ========================================
-         * 4) CRIACAO DAS TELAS (visao.cmd)
+         * 5) CRIACAO DAS TELAS (visao.cmd)
          * ========================================
          */
         UiCmdCliente uiCmdCliente                 = new UiCmdCliente(clienteController);
@@ -81,7 +96,7 @@ public class Main {
 
         /*
          * ========================================
-         * 5) MENU PRINCIPAL
+         * 6) MENU PRINCIPAL
          * ========================================
          */
         UI_Cmd uiCmd = new UI_Cmd(uiCmdCliente, uiCmdPet, uiCmdServico, uiCmdServicoPrestado);
