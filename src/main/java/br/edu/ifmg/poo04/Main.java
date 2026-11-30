@@ -12,12 +12,12 @@ public class Main {
     public static void main(String[] args) {
 
         /*
-        * Trabalho de Programação Orientada a objetos
+        * Trabalho de Programação Orientada a objetos - 2ª Etapa
         * Nome: Christiano Eduardo Dutra e Silva
         * Matrícula: 0127565
         * Obs.: Criei uma classe auxiliar, chamada Utilitarios que não estava na descrição do trabalho.
         * Essa classe possui os métodos lerTelefone, lerData, formatarData, lerInteiro, lerDouble,
-        * lerEspecie, lerTipoServico e lerResponsavel.Esses três últimos provenientes da segunda etapa do projeto.
+        * lerEspecie, lerTipoServico e lerResponsavel. Esses três últimos provenientes da segunda etapa do projeto.
         * No geral fiz isso para evitar ter que ficar copiando e colando códigos semelhantes dentro das
         * classes da camada de visão.
         * O lerInteiro em particular foi implementado para resolver o problema de quando um usuário

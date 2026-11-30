@@ -90,7 +90,7 @@ public class UiCmdServico {
             if (resposta.equalsIgnoreCase("n") || resposta.isBlank()) { //N ou Enter: mantem o valor (N maiusculo indica a opcao padrao)
                 System.out.println("O valor do serviço não será alterado.");
             } else if (resposta.equalsIgnoreCase("s")) { //equalsIgnoreCase aceita "s" ou "S"
-                servico.setValor(Utilitarios.lerDouble(teclado, "Digite o valor do serviço")); //So devolve numero valido, aceita virgula ou ponto
+                servico.setValor(Utilitarios.lerDouble(teclado, "Digite o novo valor-base do serviço")); //So devolve numero valido, aceita virgula ou ponto
             } else {
                 System.out.println("Você não digitou uma resposta válida. O valor do serviço não será alterado.");
             }
@@ -121,7 +121,7 @@ public class UiCmdServico {
         if (servico == null) { //Servico nao existe: pede os dados e cadastra com o id que o usuario informou
             System.out.println("Digite a descrição do serviço: ");
             String descricao = teclado.nextLine();
-            double valor = Utilitarios.lerDouble(teclado, "Digite o valor do serviço"); //So devolve numero valido, aceita virgula ou ponto
+            double valor = Utilitarios.lerDouble(teclado, "Digite o valor-base do serviço"); //So devolve numero valido, aceita virgula ou ponto
             int tipo = Utilitarios.lerTipoServico(teclado, "Qual o tipo do serviço: 1) Interno ou 2) Externo"); //So devolve 1 ou 2
 
             //Cada tipo pede somente o dado que faz sentido para ele
@@ -165,12 +165,14 @@ public class UiCmdServico {
     Metodo auxiliar que monta uma linha resumida do servico para exibir na tela, usado no listar, no buscar e no alterar
     Usado no lugar do toString, que mostraria o valor como 50.0 em vez de R$ 50,00
     A formatacao fica na visao, pois decidir como os dados aparecem na tela e responsabilidade desta camada
-    Mostra o valorFinalDoServico() e nao o getValor(): por polimorfismo, cada objeto executa a sua propria versao
-    do metodo (o interno devolve so o valor-base, o externo soma o terceirizado), sem precisar de if para testar o tipo
+    Mostra o valor final, pelo valorFinalDoServico(): por polimorfismo, cada objeto executa a sua própria versão
+    (o interno devolve só o valor-base, o externo soma o terceirizado), sem precisar de if para testar o tipo.
+    Mostra tambpem o valor-base (getValor()), para o usuário saber qual valor está alterando no alterar().
     */
     private String formatar(Servico servico) {
         return "#" + servico.getId() +
                 " | " + servico.getDescricao() +
-                " | Valor: R$ " + String.format("%.2f", servico.valorFinalDoServico()); //%.2f mostra sempre duas casas decimais
+                " | Valor Final: R$ " + String.format("%.2f", servico.valorFinalDoServico()) +
+                " | Valor Base: R$ " + String.format("%.2f", servico.getValor()); //%.2f mostra sempre duas casas decimais
     }
 }

@@ -5,7 +5,7 @@ Servico interno: realizado pela propria equipe do petshop, sob responsabilidade 
 Herda de Servico (relacionamento "e um": um ServicoInterno e um Servico), recebendo id, descricao e valor
 Acrescenta apenas o que e diferente da classe mae: o atributo crmv (heranca para a diferenca)
 */
-public class ServicoInterno extends Servico{
+public class ServicoInterno extends Servico {
     //CRMV (Conselho Regional de Medicina Veterinaria) do veterinario responsavel pelo procedimento
     private String crmv;
 

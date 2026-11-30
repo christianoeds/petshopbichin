@@ -31,7 +31,6 @@ public class ServicoPrestadoService {
         this.repository = repository;
     }
 
-
     // METODOS DE REPASSE
     // Nao possuem regra de negocio: apenas chamam o metodo do repository e devolvem o resultado com o mesmo tipo
 
@@ -88,7 +87,7 @@ public class ServicoPrestadoService {
         if (servicoPrestado.getData().isBefore(LocalDate.now())) {
             throw new RegraNegocioException("A data do serviço prestado não pode estar no passado.");
         }
-        //Regra 2: valor negativo.
+        //Regra 2: valor negativo. Aceita serviço gratuito/cortesia
         if (servicoPrestado.getValorCobrado() < 0) {
             throw new RegraNegocioException("O valor cobrado não pode ser negativo.");
         }

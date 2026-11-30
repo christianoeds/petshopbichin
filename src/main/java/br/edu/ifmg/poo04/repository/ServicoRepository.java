@@ -7,7 +7,6 @@ import br.edu.ifmg.poo04.model.ServicoInterno;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Scanner;
 
 /*
@@ -80,10 +79,10 @@ public class ServicoRepository {
 
             //O tipo e lido antes da ultima coluna, pois e ele que define se partes[4] e o CRMV ou o valor terceirizado
             String tipo      = partes[3];
-            if (Objects.equals(tipo, "interno")) { //Servico interno: a ultima coluna e o CRMV, usado como texto
+            if (tipo.equalsIgnoreCase("interno")) { //Servico interno: a ultima coluna e o CRMV, usado como texto
                 String crmv = partes[4];
                 adicionar(new ServicoInterno(id, descricao, valor, crmv)); //Cria o servico interno e adiciona na lista
-            } else if (Objects.equals(tipo, "externo")){ //Servico externo: a ultima coluna e o valor terceirizado, convertido para double
+            } else if (tipo.equalsIgnoreCase("externo")) { //Servico externo: a ultima coluna e o valor terceirizado, convertido para double
                 double valorExterno = Double.parseDouble(partes[4]);
                 //Ordem dos double: primeiro o valor-base, depois o terceirizado (o compilador nao avisaria se trocasse)
                 adicionar(new ServicoExterno(id, descricao, valor, valorExterno)); //Cria o servico externo e adiciona na lista

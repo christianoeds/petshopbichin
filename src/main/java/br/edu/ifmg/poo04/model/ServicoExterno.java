@@ -5,7 +5,7 @@ Servico externo: realizado por um profissional terceirizado (ex.: acupuntura par
 Herda de Servico (relacionamento "e um": um ServicoExterno e um Servico), recebendo id, descricao e valor
 Acrescenta apenas o que e diferente da classe mae: o atributo valorTerceirizado (heranca para a diferenca)
 */
-public class ServicoExterno extends Servico{
+public class ServicoExterno extends Servico {
     //Valor cobrado pelo profissional terceirizado, somado ao valor-base no valor final do servico
     private double valorTerceirizado;
 
