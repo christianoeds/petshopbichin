@@ -1,6 +1,5 @@
 package br.edu.ifmg.poo04.repository;
 
-import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.model.Servico;
 import br.edu.ifmg.poo04.model.ServicoPrestado;
@@ -12,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ServicoPrestadoRepository {
+public class ServicoPrestadoRepository implements Repository<ServicoPrestado>{
     //Define o atributo servicoPrestado como sendo um array list de ServicoPrestado
     private ArrayList<ServicoPrestado> servicoPrestado;
 
@@ -24,6 +23,17 @@ public class ServicoPrestadoRepository {
     //Lista todos os serviços prestados
     public ArrayList<ServicoPrestado> listar() {
         return this.servicoPrestado;
+    }
+
+    @Override
+    public boolean alterar(int id, ServicoPrestado sp) {
+        for (int i = 0; i < servicoPrestado.size(); i++) { //Percorre a lista do indice 0 ate o ultimo
+            if (servicoPrestado.get(i).getId() == id) { //Se o servico prestado dessa posicao tem o id procurado
+                servicoPrestado.set(i, sp); //Coloca o novo servico prestado no lugar do antigo, na mesma posicao
+                return true; //Retorna true: encontrou e alterou
+            }
+        }
+        return false; //Percorreu a lista toda e nao encontrou o id: nada foi alterado
     }
 
     //Carrega os dados dos serviços prestados a partir de um arquivo
@@ -56,22 +66,6 @@ public class ServicoPrestadoRepository {
         leitor.close(); //Fecha o arquivo
     }
 
-    // Busca os serviços prestados cuja data está dentro do período informado
-    public ArrayList<ServicoPrestado> buscarPorPeriodo(LocalDate dataInicio, LocalDate dataFim) {
-        ArrayList<ServicoPrestado> resultado = new ArrayList<>();
-
-        for (ServicoPrestado sp : this.servicoPrestado) {
-            LocalDate data = sp.getData();
-
-            // Ignora registros sem data e mantém só os que não estão fora do período
-            if (data != null && !data.isBefore(dataInicio) && !data.isAfter(dataFim)) {
-                resultado.add(sp);
-            }
-        }
-
-        return resultado;
-    }
-
     //Remove um serviço prestado pelo seu id
     public boolean remover(int id) {
         ServicoPrestado sp = buscarPorId(id);
@@ -80,23 +74,6 @@ public class ServicoPrestadoRepository {
             return true;
         }
         return false;
-    }
-
-    //Busca os pets que receberam serviços, pelo nome do dono
-    public ArrayList<Pet> buscarBichosPorNomeDono(String nomeDono) {
-        ArrayList<Pet> resultado = new ArrayList<>(); //Inicia um ArrayList de pets vazio
-        String nomeBuscado = nomeDono.toLowerCase(); //Converte para minúsculas para a busca ignorar maiúsculas/minúsculas
-
-        for(ServicoPrestado sp : servicoPrestado) { //Percorre a lista de serviço prestado com um foreach
-            Pet pet = sp.getPet(); //Pega o pet que recebeu o serviço
-            String nomeCliente = pet.getCliente().getNome().toLowerCase(); //Pega o nome do dono do pet em minúsculas
-
-            //Se o nome do dono contém o texto buscado e o pet ainda não está no resultado
-            if(nomeCliente.contains(nomeBuscado) && !resultado.contains(pet)) {
-                resultado.add(pet); //Adiciona o pet no ArrayList
-            }
-        }
-        return resultado; //Retorna o resultado. Se não encontrar nenhum o ArrayList é retornado vazio.
     }
 
     //Busca um serviço prestado pelo seu id
@@ -109,30 +86,6 @@ public class ServicoPrestadoRepository {
         return null; //Retorna null caso o serviço prestado não seja encontrado
     }
 
-    //Busca todos os serviços prestados por cliente
-    public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente) {
-        ArrayList<ServicoPrestado> resultado = new ArrayList<>(); //Inicia um ArrayList de resultado vazio
-
-        for(ServicoPrestado sp : servicoPrestado) { //Percorre a lista de serviço prestado com um foreach
-            if(sp.getPet().getCliente().equals(cliente)) { // pego o pet do serviço prestado e depois o cliente dono desse pet e comparo com o cliente enviado como parâmetro
-                resultado.add(sp); // adiciona no ArrayList
-            }
-        }
-        return resultado; //Retorna o resultado. Se não encontrar nenhum o ArrayList é retornado vazio.
-    }
-
-    //Busca o maior valor de um serviço prestado por cliente
-    public double maiorValorPorCliente(Cliente cliente) {
-        ArrayList<ServicoPrestado> servicosDoCliente = buscarPorCliente(cliente); //Reaproveita o metodo que já filtra os serviços prestados do cliente
-        double maior = 0; //Começa com zero: se o cliente não tiver serviços prestados, o método devolve 0
-
-        for(ServicoPrestado sp : servicosDoCliente) { //Percorre apenas os serviços prestados desse cliente
-            if(sp.getValorCobrado() > maior) { //Se o valor cobrado for maior que o maior encontrado até agora
-                maior = sp.getValorCobrado(); //Atualiza o maior valor
-            }
-        }
-        return maior; //Retorna o maior valor. Se o cliente não tiver serviços, retorna 0
-    }
 
     //Adiciona um serviço prestado
     public void adicionar(ServicoPrestado servicoPrestado) {

@@ -13,7 +13,7 @@ import java.util.Scanner;
 Repository de servicos: guarda os servicos oferecidos pelo petshop em um ArrayList
 A lista e do tipo da classe mae (Servico), por isso guarda servicos internos e externos misturados
 */
-public class ServicoRepository {
+public class ServicoRepository implements Repository<Servico>{
     //Lista de servicos declarada pela classe abstrata Servico: aceita qualquer classe filha (ServicoInterno ou ServicoExterno)
     private ArrayList<Servico> servicos;
 
@@ -35,6 +35,17 @@ public class ServicoRepository {
     //Lista os servicos cadastrados (internos e externos)
     public ArrayList<Servico> listar() {
         return this.servicos;
+    }
+
+    @Override
+    public boolean alterar(int id, Servico servico) {
+        for (int i = 0; i < servicos.size(); i++) { //Percorre a lista do indice 0 ate o ultimo
+            if (servicos.get(i).getId() == id) { //Se o servico dessa posicao tem o id procurado
+                servicos.set(i, servico); //Coloca o novo servico no lugar do antigo, na mesma posicao
+                return true; //Retorna true: encontrou e alterou
+            }
+        }
+        return false; //Percorreu a lista toda e nao encontrou o id: nada foi alterado
     }
 
     /*

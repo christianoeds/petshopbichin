@@ -3,20 +3,19 @@ package br.edu.ifmg.poo04.controller;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Especie;
 import br.edu.ifmg.poo04.model.Pet;
-import br.edu.ifmg.poo04.repository.ClienteRepository;
-import br.edu.ifmg.poo04.repository.PetRepository;
+import br.edu.ifmg.poo04.repository.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class PetController {
     //Repository de pets que o controller usa para acessar os dados
-    private PetRepository repository;
+    private Repository<Pet> repository;
     //Repository de clientes, usado para buscar o dono do pet pelo id
-    private ClienteRepository repositoryCliente;
+    private Repository<Cliente> repositoryCliente;
 
     //Construtor recebe os repositories por injeção de dependência
-    public PetController(PetRepository repository, ClienteRepository repositoryCliente) {
+    public PetController(Repository<Pet> repository, Repository<Cliente> repositoryCliente) {
         this.repository = repository;
         this.repositoryCliente = repositoryCliente;
     }

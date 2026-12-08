@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class PetRepository {
+public class PetRepository implements Repository<Pet>{
     //Define o atributo pets como sendo um ArrayList de objetos do tipo Pet
     private ArrayList<Pet> pets;
 
@@ -23,6 +23,17 @@ public class PetRepository {
     //Lista os pets cadastrados
     public ArrayList<Pet> listar() {
         return this.pets;
+    }
+
+    @Override
+    public boolean alterar(int id, Pet pet) {
+        for (int i = 0; i < pets.size(); i++) { //Percorre a lista do indice 0 ate o ultimo
+            if (pets.get(i).getId() == id) { //Se o pet dessa posicao tem o id procurado
+                pets.set(i, pet); //Coloca o novo pet no lugar do antigo, na mesma posicao
+                return true; //Retorna true: encontrou e alterou
+            }
+        }
+        return false; //Percorreu a lista toda e nao encontrou o id: nada foi alterado
     }
 
     //Adiciona um pet ao ArrayList de pets

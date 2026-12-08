@@ -5,8 +5,7 @@ import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.model.Servico;
 import br.edu.ifmg.poo04.model.ServicoPrestado;
-import br.edu.ifmg.poo04.repository.PetRepository;
-import br.edu.ifmg.poo04.repository.ServicoRepository;
+import br.edu.ifmg.poo04.repository.Repository;
 import br.edu.ifmg.poo04.service.ServicoPrestadoService;
 
 import java.time.LocalDate;
@@ -14,14 +13,14 @@ import java.util.ArrayList;
 
 public class ServicoPrestadoController {
     //Repository de pets, usado para buscar o pet que recebeu o serviço pelo id
-    private PetRepository repositoryPet;
+    private Repository<Pet> repositoryPet;
     //Repository de serviços, usado para buscar o serviço realizado pelo id
-    private ServicoRepository repositoryServico;
+    private Repository<Servico> repositoryServico;
     //Service de serviços prestados que o controller usa para acessar os dados
     private ServicoPrestadoService service;
 
     //Construtor recebe o service e os repositories por injeção de dependência (na mesma ordem do diagrama de classes)
-    public ServicoPrestadoController(ServicoPrestadoService service, PetRepository repositoryPet, ServicoRepository repositoryServico) {
+    public ServicoPrestadoController(ServicoPrestadoService service, Repository<Pet> repositoryPet, Repository<Servico> repositoryServico) {
         this.service = service;
         this.repositoryPet = repositoryPet;
         this.repositoryServico = repositoryServico;

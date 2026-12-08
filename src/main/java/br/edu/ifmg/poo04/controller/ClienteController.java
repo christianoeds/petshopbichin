@@ -1,15 +1,15 @@
 package br.edu.ifmg.poo04.controller;
 
 import br.edu.ifmg.poo04.model.Cliente;
-import br.edu.ifmg.poo04.repository.ClienteRepository;
+import br.edu.ifmg.poo04.repository.Repository;
 
 import java.util.ArrayList;
 
 public class ClienteController {
-    private ClienteRepository repository;
+    private Repository<Cliente> repository;
 
     //Construtor recebe o repository por injeção de dependência
-    public ClienteController(ClienteRepository repository) {
+    public ClienteController(Repository<Cliente> repository) {
         this.repository = repository;
     }
 

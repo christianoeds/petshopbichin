@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class ClienteRepository {
+public class ClienteRepository implements Repository<Cliente> {
     private ArrayList<Cliente> clientes;
 
     // Construtor da classe ClienteRepository inicia a lista de clientes
@@ -16,16 +16,35 @@ public class ClienteRepository {
     }
 
     //Adiciona o cliente na lista de clientes
+    @Override
     public void adicionar(Cliente cliente) {
         this.clientes.add(cliente);
     }
 
     //Retorna o ArrayList de clientes
+    @Override
     public ArrayList<Cliente> listar() {
         return this.clientes;
     }
 
+    /*
+    Altera um cliente: troca o cliente que tem o id informado pelo novo objeto recebido
+    Percorre a lista pelo indice (e nao com foreach) porque precisa saber a POSICAO do cliente,
+    ja que o metodo set do ArrayList substitui o elemento de uma posicao por outro
+    */
+    @Override
+    public boolean alterar(int id, Cliente cliente) {
+        for (int i = 0; i < clientes.size(); i++) { //Percorre a lista do indice 0 ate o ultimo
+            if (clientes.get(i).getId() == id) { //Se o cliente dessa posicao tem o id procurado
+                clientes.set(i, cliente); //Coloca o novo cliente no lugar do antigo, na mesma posicao
+                return true; //Retorna true: encontrou e alterou
+            }
+        }
+        return false; //Percorreu a lista toda e nao encontrou o id: nada foi alterado
+    }
+
     //Busca um cliente pelo id
+    @Override
     public Cliente buscarPorId(int id) {
         for(Cliente cliente : clientes) { //Percorre a lista de clientes com um foreach
             if(cliente.getId() == id) { // se o id do cliente for igual ao id passado como parametro
@@ -36,6 +55,7 @@ public class ClienteRepository {
     }
 
     //Remove um cliente pelo id
+    @Override
     public boolean remover(int id) {
         Cliente cliente = buscarPorId(id); //Reaproveito o metodo busca por id já implementado
         if(cliente != null) { //Se o cliente é diferente de null, ou seja, se o cliente for encontrado

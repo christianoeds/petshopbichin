@@ -3,16 +3,16 @@ package br.edu.ifmg.poo04.controller;
 import br.edu.ifmg.poo04.model.Servico;
 import br.edu.ifmg.poo04.model.ServicoExterno;
 import br.edu.ifmg.poo04.model.ServicoInterno;
-import br.edu.ifmg.poo04.repository.ServicoRepository;
+import br.edu.ifmg.poo04.repository.Repository;
 
 import java.util.ArrayList;
 
 public class ServicoController {
     //Repository de serviços que o controller usa para acessar os dados
-    private ServicoRepository repository;
+    private Repository<Servico> repository;
 
     //Construtor recebe o repository por injeção de dependência
-    public ServicoController(ServicoRepository repository) {
+    public ServicoController(Repository<Servico> repository) {
         this.repository = repository;
     }
 
