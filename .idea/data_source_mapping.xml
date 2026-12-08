@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/br/edu/ifmg/poo04/repository/mysql/PetRepositoryMySql.java" value="bf6bb3c0-ab44-4578-9b6c-41cff1a3ee46" />
+    <file url="file://$PROJECT_DIR$/src/main/java/br/edu/ifmg/poo04/repository/mysql/ServicoRepositoryMySql.java" value="bf6bb3c0-ab44-4578-9b6c-41cff1a3ee46" />
+  </component>
+</project>
