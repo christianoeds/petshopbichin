@@ -1,5 +1,6 @@
 package br.edu.ifmg.poo04.repository.mysql;
 
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.model.Servico;
 import br.edu.ifmg.poo04.model.ServicoPrestado;
@@ -10,6 +11,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 
 /*
@@ -64,8 +66,11 @@ public class ServicoPrestadoRepositoryMySql implements Repository<ServicoPrestad
             preencherCampos(comando, servicoPrestado);  //Preenche do 1º ao 4º ?
             comando.setInt(5, servicoPrestado.getId()); //5º ? recebe o id
             comando.executeUpdate(); //executeUpdate: usado em comandos que alteram a tabela (INSERT, UPDATE, DELETE)
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de restricao no INSERT: o id (chave primaria) ja existe ou o id_pet/id_servico nao existe
+            throw new PersistenciaException("Não foi possível cadastrar: já existe um serviço prestado com o id " + servicoPrestado.getId() + " ou o pet/serviço informado não existe.", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao inserir servico prestado.", e);
+            throw new PersistenciaException("Erro ao inserir servico prestado.", e);
         }
     }
 
@@ -87,7 +92,7 @@ public class ServicoPrestadoRepositoryMySql implements Repository<ServicoPrestad
                 return montarServicoPrestado(resultado); //Transforma a linha em um objeto ServicoPrestado
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar servico prestado.", e);
+            throw new PersistenciaException("Erro ao buscar servico prestado.", e);
         }
         return null; //Nenhuma linha com esse id
     }
@@ -110,7 +115,7 @@ public class ServicoPrestadoRepositoryMySql implements Repository<ServicoPrestad
                 servicosPrestados.add(montarServicoPrestado(resultado)); //Cada linha vira um objeto ServicoPrestado
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar servicos prestados.", e);
+            throw new PersistenciaException("Erro ao listar servicos prestados.", e);
         }
         return servicosPrestados; //Se a tabela estiver vazia, retorna a lista vazia
     }
@@ -131,7 +136,7 @@ public class ServicoPrestadoRepositoryMySql implements Repository<ServicoPrestad
             //executeUpdate retorna quantas linhas foram alteradas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao alterar servico prestado.", e);
+            throw new PersistenciaException("Erro ao alterar servico prestado.", e);
         }
     }
 
@@ -149,7 +154,7 @@ public class ServicoPrestadoRepositoryMySql implements Repository<ServicoPrestad
             //executeUpdate retorna quantas linhas foram apagadas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao remover servico prestado.", e);
+            throw new PersistenciaException("Erro ao remover servico prestado.", e);
         }
     }
 

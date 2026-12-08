@@ -1,5 +1,6 @@
 package br.edu.ifmg.poo04.repository.mysql;
 
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Especie;
 import br.edu.ifmg.poo04.model.Pet;
@@ -10,6 +11,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -61,8 +63,11 @@ public class PetRepositoryMySql implements Repository<Pet> {
             preencherCampos(comando, pet);  //Preenche do 1º ao 5º ?
             comando.setInt(6, pet.getId()); //6º ? recebe o id
             comando.executeUpdate(); //executeUpdate: usado em comandos que alteram a tabela (INSERT, UPDATE, DELETE)
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de restricao no INSERT: o id (chave primaria) ja existe ou o id_cliente nao existe na tabela cliente
+            throw new PersistenciaException("Não foi possível cadastrar: já existe um pet com o id " + pet.getId() + " ou o dono informado não existe.", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao inserir pet.", e);
+            throw new PersistenciaException("Erro ao inserir pet.", e);
         }
     }
 
@@ -84,7 +89,7 @@ public class PetRepositoryMySql implements Repository<Pet> {
                 return montarPet(resultado); //Transforma a linha em um objeto Pet (com o dono)
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar pet.", e);
+            throw new PersistenciaException("Erro ao buscar pet.", e);
         }
         return null; //Nenhuma linha com esse id
     }
@@ -106,7 +111,7 @@ public class PetRepositoryMySql implements Repository<Pet> {
                 pets.add(montarPet(resultado)); //Cada linha vira um objeto Pet na lista
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar pets.", e);
+            throw new PersistenciaException("Erro ao listar pets.", e);
         }
         return pets; //Se a tabela estiver vazia, retorna a lista vazia
     }
@@ -127,7 +132,7 @@ public class PetRepositoryMySql implements Repository<Pet> {
             //executeUpdate retorna quantas linhas foram alteradas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao alterar pet.", e);
+            throw new PersistenciaException("Erro ao alterar pet.", e);
         }
     }
 
@@ -144,8 +149,11 @@ public class PetRepositoryMySql implements Repository<Pet> {
             comando.setInt(1, id);
             //executeUpdate retorna quantas linhas foram apagadas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de chave estrangeira: algum servico prestado aponta para este pet (id_pet), entao o banco recusa o DELETE
+            throw new PersistenciaException("Não é possível apagar o pet: ele possui serviços prestados.", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao remover pet.", e);
+            throw new PersistenciaException("Erro ao remover pet.", e);
         }
     }
 

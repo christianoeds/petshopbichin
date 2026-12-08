@@ -1,5 +1,6 @@
 package br.edu.ifmg.poo04.repository.mysql;
 
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.repository.Repository;
 
@@ -7,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 
 /*
@@ -39,8 +41,11 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
             comando.setString(2, cliente.getNome());     //2º ? recebe o nome
             comando.setString(3, cliente.getTelefone()); //3º ? recebe o telefone
             comando.executeUpdate(); //executeUpdate: usado em comandos que alteram a tabela (INSERT, UPDATE, DELETE)
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de restricao no INSERT: o id (chave primaria) ja existe na tabela
+            throw new PersistenciaException("Não foi possível cadastrar: já existe um cliente com o id " + cliente.getId() + ".", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao inserir cliente.", e);
+            throw new PersistenciaException("Erro ao inserir cliente.", e);
         }
     }
 
@@ -69,7 +74,7 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
                 );
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar cliente.", e);
+            throw new PersistenciaException("Erro ao buscar cliente.", e);
         }
         return null; //Nenhuma linha com esse id
     }
@@ -98,7 +103,7 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
                 clientes.add(cliente);
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar clientes.", e);
+            throw new PersistenciaException("Erro ao listar clientes.", e);
         }
         return clientes; //Se a tabela estiver vazia, retorna a lista vazia
     }
@@ -120,7 +125,7 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
             //executeUpdate retorna quantas linhas foram alteradas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao alterar cliente.", e);
+            throw new PersistenciaException("Erro ao alterar cliente.", e);
         }
     }
 
@@ -137,8 +142,11 @@ public class ClienteRepositoryMySql implements Repository<Cliente> {
             comando.setInt(1, id);
             //executeUpdate retorna quantas linhas foram apagadas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de chave estrangeira: algum pet aponta para este cliente (id_cliente), entao o banco recusa o DELETE
+            throw new PersistenciaException("Não é possível apagar o cliente: ele possui pets cadastrados. Apague ou troque o dono dos pets primeiro.", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao remover cliente.", e);
+            throw new PersistenciaException("Erro ao remover cliente.", e);
         }
     }
 }

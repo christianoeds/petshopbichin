@@ -1,6 +1,7 @@
 package br.edu.ifmg.poo04.visao.cmd;
 
 import br.edu.ifmg.poo04.controller.ClienteController;
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Cliente;
 
 import java.util.ArrayList;
@@ -67,23 +68,33 @@ public class UiCmdCliente {
                     "0 - Voltar");
             opcao = Utilitarios.lerInteiro(teclado, "Escolha uma opção:"); //Le a opcao com validacao: digitar letra nao derruba o programa
 
-            switch (opcao) { //Chama o metodo privado correspondente a opcao escolhida
-                case 1:
-                    listar();
-                    break;
-                case 2:
-                    buscar();
-                    break;
-                case 3:
-                    alterar();
-                    break;
-                case 4:
-                    apagar();
-                    break;
-                case 0: //Volta para o menu principal
-                    break;
-                default:
-                    System.out.println("Opção inválida!");
+            /*
+            O try envolve todas as opcoes do menu: se qualquer operacao com o banco falhar
+            (ex.: apagar um cliente que tem pets, MySQL desligado), o repository lanca uma PersistenciaException,
+            que atravessa controller e service ate chegar aqui. A mensagem e mostrada e o menu continua,
+            em vez de o programa inteiro ser encerrado com erro
+            */
+            try {
+                switch (opcao) { //Chama o metodo privado correspondente a opcao escolhida
+                    case 1:
+                        listar();
+                        break;
+                    case 2:
+                        buscar();
+                        break;
+                    case 3:
+                        alterar();
+                        break;
+                    case 4:
+                        apagar();
+                        break;
+                    case 0: //Volta para o menu principal
+                        break;
+                    default:
+                        System.out.println("Opção inválida!");
+                }
+            } catch (PersistenciaException e) {
+                System.out.println("Erro: " + e.getMessage());
             }
         } while (opcao != 0);
     }

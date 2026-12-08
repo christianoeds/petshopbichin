@@ -1,6 +1,7 @@
 package br.edu.ifmg.poo04;
 
 import br.edu.ifmg.poo04.controller.*;
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.model.Servico;
@@ -76,14 +77,14 @@ public class Main {
         /*
          * ========================================
          * 2) TESTE DA CONEXAO COM O BANCO
-         * Se o MySQL estiver desligado ou o banco petshop nao existir, a Conexao lanca uma RuntimeException.
+         * Se o MySQL estiver desligado ou o banco petshop nao existir, a Conexao lanca uma PersistenciaException.
          * E melhor descobrir isso aqui, antes de abrir o menu, e encerrar com uma mensagem clara,
          * do que o programa quebrar no meio de uma operacao do usuario.
          * ========================================
          */
         try {
             Conexao.getConexao();
-        } catch (RuntimeException e) {
+        } catch (PersistenciaException e) {
             System.out.println(e.getMessage()); //Mensagem da Conexao: "Erro ao conectar ao banco de dados."
             System.out.println("Verifique se o MySQL esta ligado e se o script src/main/resources/sql/petshop.sql foi executado.");
             return; //Encerra o main: sem banco o sistema nao tem como funcionar

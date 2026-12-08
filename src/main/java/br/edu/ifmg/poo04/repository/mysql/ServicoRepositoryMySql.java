@@ -1,5 +1,6 @@
 package br.edu.ifmg.poo04.repository.mysql;
 
+import br.edu.ifmg.poo04.exception.PersistenciaException;
 import br.edu.ifmg.poo04.model.Servico;
 import br.edu.ifmg.poo04.model.ServicoExterno;
 import br.edu.ifmg.poo04.model.ServicoInterno;
@@ -9,6 +10,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Types;
 import java.util.ArrayList;
 
@@ -46,8 +48,11 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
             preencherCampos(comando, servico); //Preenche do 1º ao 5º ? conforme o tipo do servico
             comando.setInt(6, servico.getId()); //6º ? recebe o id
             comando.executeUpdate(); //executeUpdate: usado em comandos que alteram a tabela (INSERT, UPDATE, DELETE)
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de restricao no INSERT: o id (chave primaria) ja existe na tabela
+            throw new PersistenciaException("Não foi possível cadastrar: já existe um serviço com o id " + servico.getId() + ".", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao inserir servico.", e);
+            throw new PersistenciaException("Erro ao inserir servico.", e);
         }
     }
 
@@ -69,7 +74,7 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
                 return montarServico(resultado); //Transforma a linha em ServicoInterno ou ServicoExterno
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar servico.", e);
+            throw new PersistenciaException("Erro ao buscar servico.", e);
         }
         return null; //Nenhuma linha com esse id
     }
@@ -94,7 +99,7 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar servicos.", e);
+            throw new PersistenciaException("Erro ao listar servicos.", e);
         }
         return servicos; //Se a tabela estiver vazia, retorna a lista vazia
     }
@@ -118,7 +123,7 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
             //executeUpdate retorna quantas linhas foram alteradas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao alterar servico.", e);
+            throw new PersistenciaException("Erro ao alterar servico.", e);
         }
     }
 
@@ -135,8 +140,11 @@ public class ServicoRepositoryMySql implements Repository<Servico> {
             comando.setInt(1, id);
             //executeUpdate retorna quantas linhas foram apagadas: 0 significa que o id nao existe
             return comando.executeUpdate() > 0;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            //Violacao de chave estrangeira: algum servico prestado aponta para este servico (id_servico), entao o banco recusa o DELETE
+            throw new PersistenciaException("Não é possível apagar o serviço: ele já consta em serviços prestados.", e);
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao remover servico.", e);
+            throw new PersistenciaException("Erro ao remover servico.", e);
         }
     }
 
