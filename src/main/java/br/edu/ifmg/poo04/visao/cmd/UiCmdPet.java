@@ -193,8 +193,13 @@ public class UiCmdPet {
                 }
             }
 
-            //Imprimindo mensagem de sucesso
-            System.out.println("Pet alterado com sucesso! \n");
+            //Envia o pet alterado para o controller gravar (no MySQL, e aqui que o UPDATE acontece)
+            //So mostra sucesso se o repository confirmar que encontrou e alterou
+            if (controller.alterar(pet)) {
+                System.out.println("Pet alterado com sucesso! \n");
+            } else {
+                System.out.println("Não foi possível alterar o pet.");
+            }
         }
     }
 

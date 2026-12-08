@@ -94,7 +94,13 @@ public class UiCmdServico {
             } else {
                 System.out.println("Você não digitou uma resposta válida. O valor do serviço não será alterado.");
             }
-            System.out.println("Serviço alterado com sucesso!");
+            //Envia o serviço alterado para o controller gravar (no MySQL, e aqui que o UPDATE acontece)
+            //So mostra sucesso se o repository confirmar que encontrou e alterou
+            if (controller.alterar(servico)) {
+                System.out.println("Serviço alterado com sucesso!");
+            } else {
+                System.out.println("Não foi possível alterar o serviço.");
+            }
         }
     }
 
