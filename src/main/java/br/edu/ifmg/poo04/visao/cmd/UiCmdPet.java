@@ -47,8 +47,8 @@ public class UiCmdPet {
 
             /*
             O try envolve todas as opcoes do menu: se qualquer operacao com o banco falhar
-            (ex.: apagar um cliente que tem pets, MySQL desligado), o repository lanca uma PersistenciaException,
-            que atravessa controller e service ate chegar aqui. A mensagem e mostrada e o menu continua,
+            (ex.: apagar um pet que tem servicos prestados, MySQL desligado), o repository lanca uma PersistenciaException,
+            que atravessa o controller ate chegar aqui. A mensagem e mostrada e o menu continua,
             em vez de o programa inteiro ser encerrado com erro
             */
             try {
@@ -141,7 +141,8 @@ public class UiCmdPet {
 
     /*
     Pergunta o id, mostra os dados atuais e altera os dados do pet. Campos deixados em branco nao sao alterados
-    Os setters alteram o proprio objeto guardado no repository, pois o buscar retorna a referencia dele
+    O buscar devolve um objeto montado a partir do banco (uma copia em memoria): os setters mudam so essa copia,
+    por isso no final o objeto e enviado ao controller.alterar, que pede ao repository para gravar (UPDATE)
     */
     private void alterar() {
         Pet pet = perguntarPet();

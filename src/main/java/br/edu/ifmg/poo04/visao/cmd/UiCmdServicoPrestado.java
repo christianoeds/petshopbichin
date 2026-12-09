@@ -52,7 +52,7 @@ public class UiCmdServicoPrestado {
 
             /*
             O try envolve todas as opcoes do menu: se qualquer operacao com o banco falhar
-            (ex.: apagar um cliente que tem pets, MySQL desligado), o repository lanca uma PersistenciaException,
+            (ex.: MySQL desligado no meio do uso), o repository lanca uma PersistenciaException,
             que atravessa controller e service ate chegar aqui. A mensagem e mostrada e o menu continua,
             em vez de o programa inteiro ser encerrado com erro
             */

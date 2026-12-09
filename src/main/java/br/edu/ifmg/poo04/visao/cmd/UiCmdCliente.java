@@ -71,7 +71,7 @@ public class UiCmdCliente {
             /*
             O try envolve todas as opcoes do menu: se qualquer operacao com o banco falhar
             (ex.: apagar um cliente que tem pets, MySQL desligado), o repository lanca uma PersistenciaException,
-            que atravessa controller e service ate chegar aqui. A mensagem e mostrada e o menu continua,
+            que atravessa o controller ate chegar aqui. A mensagem e mostrada e o menu continua,
             em vez de o programa inteiro ser encerrado com erro
             */
             try {
@@ -101,7 +101,8 @@ public class UiCmdCliente {
 
     /*
     Pergunta o id, mostra os dados atuais e altera o nome e o telefone do cliente
-    Os setters alteram o proprio objeto guardado no repository, pois o buscar retorna a referencia dele
+    O buscar devolve um objeto montado a partir do banco (uma copia em memoria): os setters mudam so essa copia,
+    por isso no final o objeto e enviado ao controller.alterar, que pede ao repository para gravar (UPDATE)
     */
     private void alterar() {
         Cliente cliente = perguntarCliente();
